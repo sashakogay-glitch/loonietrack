@@ -3,5 +3,24 @@
     "api/scan.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/app",
+      "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(iphone|ipad|ipod).*" }],
+      "destination": "https://apps.apple.com/ca/app/loonietrack-expenses-tax/id6825321164",
+      "permanent": false
+    },
+    {
+      "source": "/app",
+      "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*android.*" }],
+      "destination": "https://play.google.com/store/apps/details?id=ca.loonietrack.app",
+      "permanent": false
+    },
+    {
+      "source": "/app",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
